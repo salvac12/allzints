@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import CartHydration from "@/components/CartHydration";
 import CookieBanner from "@/components/CookieBanner";
+// Mide visitas de la tienda (sin cookies). No se carga en el panel /studio.
+import { Analytics } from "@vercel/analytics/next";
 
 export default function SiteLayout({
   children,
@@ -17,6 +19,7 @@ export default function SiteLayout({
       <Footer />
       <CartDrawer />
       <CookieBanner />
+      <Analytics />
     </>
   );
 }
