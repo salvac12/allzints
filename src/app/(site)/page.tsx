@@ -1,31 +1,44 @@
 import Image from "next/image";
 import NewsletterForm from "@/components/NewsletterForm";
 import PhotoCarousel from "@/components/PhotoCarousel";
+import { esSeccionVisible, type SeccionId } from "@/lib/catalog";
 
-const heroImages = [
+// Cada foto, testimonio o texto puede ir ligado a una sección de la tienda
+// (`seccion`). Si esa sección está oculta (ver SECCIONES_OCULTAS en
+// lib/catalog.ts) no se muestra, pero sigue aquí guardado.
+const visible = <T extends { seccion?: SeccionId }>(items: T[]): T[] =>
+  items.filter((i) => !i.seccion || esSeccionVisible(i.seccion));
+
+type Foto = { src: string; alt: string; seccion?: SeccionId };
+
+const heroImages: Foto[] = visible([
   { src: "/images/productos/Hero-Modelo-Budapest.jpg", alt: "Modelo con Zinta de móvil Budapest" },
   { src: "/images/productos/Cinta-Etnica-Fucsia.webp", alt: "Zinta de móvil étnica fucsia" },
   { src: "/images/productos/Cinta-Santorini.webp", alt: "Zinta de móvil Santorini" },
-  { src: "/images/productos/Hero-Modelo-NY.jpg", alt: "Modelo con bolso Nueva York" },
+  { src: "/images/productos/Hero-Modelo-NY.jpg", alt: "Modelo con bolso Nueva York", seccion: "bolsos" },
   { src: "/images/productos/Cinta-Etnica-Mostaza.webp", alt: "Zinta de móvil étnica mostaza" },
-  { src: "/images/productos/Hero-Modelo-Santorini.jpg", alt: "Modelo con bolso Santorini" },
+  { src: "/images/productos/Hero-Modelo-Santorini.jpg", alt: "Modelo con bolso Santorini", seccion: "bolsos" },
   { src: "/images/productos/Cinta-Ibiza-Rosa.webp", alt: "Zinta de móvil Ibiza rosa" },
-  { src: "/images/productos/Hero-Modelo-Mallorca.jpg", alt: "Modelo con bolso Mallorca" },
-  { src: "/images/productos/Hero-Lisboa.jpg", alt: "Móvil colgado de una Zinta junto al bolso Lisboa" },
-];
+  { src: "/images/productos/Hero-Modelo-Mallorca.jpg", alt: "Modelo con bolso Mallorca", seccion: "bolsos" },
+  { src: "/images/productos/Hero-Lisboa.jpg", alt: "Móvil colgado de una Zinta junto al bolso Lisboa", seccion: "bolsos" },
+]);
 
-const galleryImages = [
+const galleryImages: Foto[] = visible([
   { src: "/images/productos/Cinta-Etnica-Fucsia.webp", alt: "Zinta étnica fucsia" },
-  { src: "/images/productos/Bolso-Marrackech.webp", alt: "Bolso Marrakech" },
+  { src: "/images/productos/Bolso-Marrackech.webp", alt: "Bolso Marrakech", seccion: "bolsos" },
   { src: "/images/productos/Cinta-Ibiza-Rosa.webp", alt: "Zinta Ibiza rosa" },
-  { src: "/images/productos/Bolso-Atenas.webp", alt: "Bolso Atenas" },
+  { src: "/images/productos/Bolso-Atenas.webp", alt: "Bolso Atenas", seccion: "bolsos" },
   { src: "/images/productos/Cinta-Etnica-Mostaza.webp", alt: "Zinta étnica mostaza" },
-  { src: "/images/productos/Bolso-Nueva-York.webp", alt: "Bolso Nueva York" },
+  { src: "/images/productos/Bolso-Nueva-York.webp", alt: "Bolso Nueva York", seccion: "bolsos" },
   { src: "/images/productos/Cinta-Santorini.webp", alt: "Zinta Santorini" },
-  { src: "/images/productos/Bolso-Lisboa.webp", alt: "Bolso Lisboa" },
-];
+  { src: "/images/productos/Bolso-Lisboa.webp", alt: "Bolso Lisboa", seccion: "bolsos" },
+  { src: "/images/productos/Cinta-Kenia-Blanco.webp", alt: "Zinta Kenia blanco" },
+  { src: "/images/productos/Cinta-Etnica-Turquesa.webp", alt: "Zinta étnica turquesa" },
+  { src: "/images/productos/Cinta-Marruecos.webp", alt: "Zinta Marruecos" },
+  { src: "/images/productos/Cinta-Etnica-Teja.webp", alt: "Zinta étnica teja" },
+]);
 
-const testimonials = [
+const testimonials: { name: string; text: string; seccion?: SeccionId }[] = visible([
   {
     name: "Rosa López",
     text: "¡Las Zintas de móvil son una maravilla! Me encanta cómo sujetan el móvil de forma segura sin que se caiga, y el diseño es súper elegante. Perfectas para el día a día, las recomiendo al 100%.",
@@ -43,14 +56,16 @@ const testimonials = [
     text: "¡La Zinta cuelga móvil es genial para una persona como yo! La uso en el gimnasio y para ir en bici. Diseño práctico y resistente, la mejor compra que he hecho últimamente.",
   },
   {
+    seccion: "bolsos",
     name: "Carmen Ortega",
     text: "El bolso es precioso, la tela de tapicería tiene una caída y una calidad que no esperaba por este precio. Por dentro se limpia genial y el botón de bronce le da un toque muy elegante.",
   },
   {
+    seccion: "bolsos",
     name: "Isabel Navarro",
     text: "Compré un bolso tipo cartera para regalar y acabé pidiendo otro para mí. El tamaño es perfecto para el día a día y con una cadena queda ideal. Llegó muy bien presentado.",
   },
-];
+]);
 
 export default function Home() {
   return (
@@ -77,8 +92,10 @@ export default function Home() {
             </p>
             <p className="mt-6 text-white/70 max-w-lg leading-relaxed text-base sm:text-lg text-balance">
               Cada pieza de All Zints está confeccionada a mano con materiales
-              seleccionados. Bolsos, Zintas para móvil y accesorios diferentes
-              y elegantes.
+              seleccionados.{" "}
+              {esSeccionVisible("bolsos")
+                ? "Bolsos, Zintas para móvil y accesorios diferentes y elegantes."
+                : "Zintas para móvil diferentes y elegantes."}
             </p>
           </div>
         </div>

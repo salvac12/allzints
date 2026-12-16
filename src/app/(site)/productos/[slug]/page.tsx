@@ -13,7 +13,12 @@ import {
 import AddToCartButton from "@/components/AddToCartButton";
 import ProductGrid from "@/components/ProductGrid";
 import ProductSpecs from "@/components/ProductSpecs";
-import { legacyToProduct, slugify, categoryLabels } from "@/lib/catalog";
+import {
+  legacyToProduct,
+  slugify,
+  categoryLabels,
+  esCategoriaVisible,
+} from "@/lib/catalog";
 import productosData from "@/data/productos.json";
 
 interface Props {
@@ -26,7 +31,9 @@ export async function generateStaticParams() {
     return slugs.map((slug) => ({ slug }));
   }
   const legacy = productosData as LegacyProduct[];
-  return legacy.map((p) => ({ slug: slugify(p.nombre) }));
+  return legacy
+    .filter((p) => esCategoriaVisible(p.categoria))
+    .map((p) => ({ slug: slugify(p.nombre) }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -38,7 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const found = legacy.find((p) => slugify(p.nombre) === params.slug);
     product = found ? legacyToProduct(found) : null;
   }
-  if (!product) return { title: "Producto no encontrado" };
+  if (!product || !esCategoriaVisible(product.categoria))
+    return { title: "Producto no encontrado" };
   return {
     title: product.nombre,
     description: product.descripcion,
@@ -51,7 +59,7 @@ export default async function ProductPage({ params }: Props) {
 
   if (isSanityConfigured) {
     product = await client.fetch(productBySlugQuery, { slug: params.slug });
-    if (!product) notFound();
+    if (!product || !esCategoriaVisible(product.categoria)) notFound();
     related = await client.fetch(relatedProductsQuery, {
       categoria: product.categoria,
       slug: product.slug,
@@ -61,6 +69,7 @@ export default async function ProductPage({ params }: Props) {
     const found = legacy.find((p) => slugify(p.nombre) === params.slug);
     if (!found) notFound();
     product = legacyToProduct(found);
+    if (!esCategoriaVisible(product.categoria)) notFound();
     related = legacy
       .filter((p) => p.categoria === found.categoria && p.id !== found.id)
       .slice(0, 4)

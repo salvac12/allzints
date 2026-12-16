@@ -4,13 +4,18 @@ import type { Product, LegacyProduct } from "@/types/product";
 import { client, isSanityConfigured } from "@/sanity/client";
 import { allProductsQuery } from "@/sanity/queries";
 import CatalogClient from "@/components/CatalogClient";
-import { legacyToProduct } from "@/lib/catalog";
+import {
+  legacyToProduct,
+  esCategoriaVisible,
+  esSeccionVisible,
+} from "@/lib/catalog";
 import productosData from "@/data/productos.json";
 
 export const metadata: Metadata = {
   title: "Nuestra Colección",
-  description:
-    "Explora nuestra colección de bolsos artesanales, zintas étnicas y zintas de tapicería. Accesorios hechos a mano con telas seleccionadas.",
+  description: esSeccionVisible("bolsos")
+    ? "Explora nuestra colección de bolsos artesanales, zintas étnicas y zintas de tapicería. Accesorios hechos a mano con telas seleccionadas."
+    : "Explora nuestra colección de Zintas para móvil étnicas y de tapicería. Accesorios hechos a mano con telas seleccionadas.",
 };
 
 export default async function ProductosPage() {
@@ -20,6 +25,8 @@ export default async function ProductosPage() {
   } else {
     productos = (productosData as LegacyProduct[]).map(legacyToProduct);
   }
+  // Las secciones ocultas no se listan (siguen guardadas en el catálogo)
+  productos = productos.filter((p) => esCategoriaVisible(p.categoria));
 
   return (
     <div className="bg-cream min-h-screen">
