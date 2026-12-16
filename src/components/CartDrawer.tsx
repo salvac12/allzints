@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCartStore, useCartTotal, useCartCount } from "@/store/cartStore";
+import { AVISO_ENVIOS } from "@/types/order";
 
 export default function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQuantity } =
@@ -157,6 +158,11 @@ export default function CartDrawer() {
               <p className="text-sm text-mid text-center">
                 Gastos de envío calculados al finalizar la compra
               </p>
+              {AVISO_ENVIOS && (
+                <p className="text-xs text-mid text-center">
+                  {AVISO_ENVIOS.largo}
+                </p>
+              )}
               <div className="flex items-center justify-between text-lg">
                 <span className="font-heading text-texto">Subtotal</span>
                 <span className="font-heading text-terracotta font-semibold">

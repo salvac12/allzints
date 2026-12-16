@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useCartStore, useCartCount } from "@/store/cartStore";
 import { seccionesVisibles } from "@/lib/catalog";
+import { AVISO_ENVIOS, FREE_SHIPPING_THRESHOLD } from "@/types/order";
 
 // Solo las secciones visibles (ver SECCIONES_OCULTAS en lib/catalog.ts)
 const leftLinks = seccionesVisibles.map((s) => ({
@@ -26,7 +27,13 @@ export default function Navbar() {
     <header className="sticky top-0 z-50">
       {/* Announcement bar */}
       <div className="bg-dark text-white text-center py-2 text-sm font-body">
-        Envío gratuito a partir de 50€
+        Envío gratuito a partir de {FREE_SHIPPING_THRESHOLD}€
+        {AVISO_ENVIOS && (
+          <span className="block sm:inline text-white/70">
+            <span className="hidden sm:inline"> · </span>
+            {AVISO_ENVIOS.corto}
+          </span>
+        )}
       </div>
 
       {/* Main nav */}

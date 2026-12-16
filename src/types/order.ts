@@ -27,6 +27,15 @@ export const SHIPPING_OPTIONS: Record<
   },
 };
 
+// Aviso temporal sobre plazos de envío (Navidad, rebajas...). Se muestra en la
+// barra superior, en el carrito y al finalizar la compra.
+// Para quitarlo, déjalo en null:  export const AVISO_ENVIOS: ... = null;
+export const AVISO_ENVIOS: { corto: string; largo: string } | null = {
+  corto: "En Navidad los envíos pueden tardar algo más",
+  largo:
+    "En estas fechas los envíos pueden tardar unos días más de lo habitual. ¡Haz tu pedido con tiempo y llegará para regalar!",
+};
+
 // ── Cálculo de envío por peso (tarifas Correos península) ──────────────
 // El peso se estima por unidades: 1 Zinta = 1 unidad (~70 g),
 // 1 bolso = 2 unidades. El paquete se factura por tramo de peso.

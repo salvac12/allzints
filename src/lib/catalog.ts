@@ -59,7 +59,12 @@ export type SeccionId = (typeof secciones)[number]["id"];
 
 // Secciones OCULTAS en la tienda. No se borra nada: productos, fotos y textos
 // siguen en el proyecto. Para volver a mostrar una sección, quítala de aquí.
-const SECCIONES_OCULTAS: readonly SeccionId[] = ["bolsos", "llaveros", "otros"];
+const SECCIONES_OCULTAS: readonly SeccionId[] = [
+  "mini",
+  "bolsos",
+  "llaveros",
+  "otros",
+];
 
 export const esSeccionVisible = (id: SeccionId): boolean =>
   !SECCIONES_OCULTAS.includes(id);
