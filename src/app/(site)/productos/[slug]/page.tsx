@@ -13,11 +13,13 @@ import {
 import AddToCartButton from "@/components/AddToCartButton";
 import ProductGrid from "@/components/ProductGrid";
 import ProductSpecs from "@/components/ProductSpecs";
+import ProductGallery from "@/components/ProductGallery";
 import {
   legacyToProduct,
   slugify,
   categoryLabels,
   esCategoriaVisible,
+  estadoStock,
 } from "@/lib/catalog";
 import productosData from "@/data/productos.json";
 
@@ -82,7 +84,16 @@ export default async function ProductPage({ params }: Props) {
       ? urlFor(product.imagen).width(800).height(800).url()
       : "/images/productos/Logo.webp";
 
-  const outOfStock = product.stock !== undefined && product.stock <= 0;
+  const estado = estadoStock(product.stock);
+
+  // Foto del producto + (si la hay) foto de la Zinta puesta en la modelo
+  const fotos = [
+    { src: mainImageUrl, alt: product.nombre },
+    ...(product.galeriaUrls ?? []).map((src) => ({
+      src,
+      alt: `${product.nombre} puesta, con el móvil colgado`,
+    })),
+  ];
 
   return (
     <div className="bg-cream min-h-screen">
@@ -112,24 +123,11 @@ export default async function ProductPage({ params }: Props) {
 
         {/* Product */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          {/* Image */}
-          <div className="relative aspect-square rounded-card overflow-hidden shadow-lg bg-white">
-            <Image
-              src={mainImageUrl}
-              alt={product.nombre}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              priority
-            />
-            {outOfStock && (
-              <div className="absolute inset-0 bg-dark/40 flex items-center justify-center">
-                <span className="bg-white text-texto text-lg px-6 py-2 rounded-full font-medium">
-                  Agotado
-                </span>
-              </div>
-            )}
-          </div>
+          {/* Fotos */}
+          <ProductGallery
+            images={fotos}
+            badge={estado === "agotado" ? "Agotado" : null}
+          />
 
           {/* Info */}
           <div className="flex flex-col justify-center">
@@ -142,6 +140,11 @@ export default async function ProductPage({ params }: Props) {
             <p className="text-terracotta text-2xl md:text-3xl font-semibold mt-4">
               {product.precio.toFixed(2)}€
             </p>
+            {estado === "ultimas" && (
+              <p className="mt-3 inline-flex self-start bg-terracotta/10 text-terracotta text-sm px-3 py-1 rounded-full font-medium">
+                Últimas unidades
+              </p>
+            )}
 
             {/* Descripción + materiales y medidas con iconos (mismo diseño en todas las categorías) */}
             <ProductSpecs

@@ -36,17 +36,19 @@ export const AVISO_ENVIOS: { corto: string; largo: string } | null = {
     "En estas fechas los envíos pueden tardar unos días más de lo habitual. ¡Haz tu pedido con tiempo y llegará para regalar!",
 };
 
-// ── Cálculo de envío por peso (tarifas Correos península) ──────────────
-// El peso se estima por unidades: 1 Zinta = 1 unidad (~70 g),
-// 1 bolso = 2 unidades. El paquete se factura por tramo de peso.
+// ── Cálculo de envío ───────────────────────────────────────────────────
+// Ordinario: tarifa única de 1,99 € (gratis desde el umbral).
+// Certificado: por peso (tarifas Correos península). El peso se estima por
+// unidades: 1 Zinta = 1 unidad (~70 g), 1 bolso = 2 unidades.
 export const FREE_SHIPPING_THRESHOLD = 50; // € — envío ordinario gratis desde aquí
 const UNIT_WEIGHT_G = 70;
 
-// Tramos Correos por peso (gramos) → coste € { ordinario, certificado }
+// Tramos por peso (gramos) → coste € { ordinario, certificado }
+const ENVIO_ORDINARIO = 1.99;
 const WEIGHT_TIERS = [
-  { maxG: 100, ordinario: 1.75, rapido: 6.53 },
-  { maxG: 500, ordinario: 3.7, rapido: 8.48 },
-  { maxG: Infinity, ordinario: 6.9, rapido: 11.68 },
+  { maxG: 100, ordinario: ENVIO_ORDINARIO, rapido: 6.53 },
+  { maxG: 500, ordinario: ENVIO_ORDINARIO, rapido: 8.48 },
+  { maxG: Infinity, ordinario: ENVIO_ORDINARIO, rapido: 11.68 },
 ];
 
 export function shippingUnits(

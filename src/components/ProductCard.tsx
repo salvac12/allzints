@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Product } from "@/types/product";
 import { useCartStore } from "@/store/cartStore";
 import { urlFor } from "@/sanity/image";
+import { estadoStock } from "@/lib/catalog";
 
 interface ProductCardProps {
   product: Product;
@@ -19,7 +20,8 @@ export default function ProductCard({ product }: ProductCardProps) {
       ? urlFor(product.imagen).width(600).height(600).url()
       : "/images/productos/Logo.webp";
 
-  const outOfStock = product.stock !== undefined && product.stock <= 0;
+  const estado = estadoStock(product.stock);
+  const outOfStock = estado === "agotado";
 
   return (
     <div className="group bg-white rounded-card shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
@@ -32,6 +34,11 @@ export default function ProductCard({ product }: ProductCardProps) {
             className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
+          {estado === "ultimas" && (
+            <span className="absolute top-3 left-3 bg-terracotta text-white text-xs px-3 py-1 rounded-full font-medium">
+              Últimas unidades
+            </span>
+          )}
           {outOfStock && (
             <div className="absolute inset-0 bg-dark/40 flex items-center justify-center">
               <span className="bg-white text-texto text-sm px-4 py-1.5 rounded-full font-medium">

@@ -9,6 +9,23 @@ export function slugify(text: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
+// ---------------------------------------------------------------------------
+// Stock
+// ---------------------------------------------------------------------------
+// La última unidad no se vende en la web: se reserva como margen.
+const STOCK_AGOTADO = 1; // con estas unidades (o menos) → "Agotado"
+const STOCK_ULTIMAS = 2; // con estas unidades (o menos) → "Últimas unidades"
+const STOCK_POR_DEFECTO = 10; // productos sin stock anotado
+
+export type EstadoStock = "disponible" | "ultimas" | "agotado";
+
+export function estadoStock(stock: number | undefined): EstadoStock {
+  if (stock === undefined) return "disponible";
+  if (stock <= STOCK_AGOTADO) return "agotado";
+  if (stock <= STOCK_ULTIMAS) return "ultimas";
+  return "disponible";
+}
+
 export function legacyToProduct(p: LegacyProduct): Product {
   return {
     _id: p.id,
@@ -18,10 +35,13 @@ export function legacyToProduct(p: LegacyProduct): Product {
     categoria: p.categoria,
     imagen: { _type: "image", asset: { _ref: "", _type: "reference" } },
     imagenUrl: `/images/productos/${p.imagen}`,
+    galeriaUrls: p.imagenModelo
+      ? [`/images/productos/${p.imagenModelo}`]
+      : undefined,
     descripcion: p.descripcion,
     materiales: p.materiales,
     dimensiones: p.dimensiones,
-    stock: 10,
+    stock: p.stock ?? STOCK_POR_DEFECTO,
     oldId: p.id,
   };
 }

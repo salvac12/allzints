@@ -867,6 +867,18 @@
     ]
   },
   {
+    "id": "cinta-estambul",
+    "nombre": "Zinta Estambul",
+    "precio": 16.95,
+    "categoria": "tapiceria",
+    "imagen": "Cinta-Estambul.webp",
+    "imagenModelo": "Modelo-Estambul.webp",
+    "descripcion": "Zinta de tapicería para móvil con mosquetón y adaptador incluido.",
+    "materiales": [
+      "Tapicería exclusiva"
+    ]
+  },
+  {
     "id": "mini-cinta-elastica",
     "nombre": "Mini Zinta Elástica",
     "precio": 12,

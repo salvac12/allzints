@@ -1,6 +1,7 @@
 "use client";
 
 import { useCartStore } from "@/store/cartStore";
+import { estadoStock } from "@/lib/catalog";
 
 interface AddToCartButtonProps {
   _id: string;
@@ -15,7 +16,7 @@ interface AddToCartButtonProps {
 
 export default function AddToCartButton(props: AddToCartButtonProps) {
   const addItem = useCartStore((s) => s.addItem);
-  const outOfStock = props.stock !== undefined && props.stock <= 0;
+  const outOfStock = estadoStock(props.stock) === "agotado";
 
   return (
     <button

@@ -49,6 +49,10 @@ export interface LegacyProduct {
     | "mini-gobelino"
     | "llaveros";
   imagen: string;
+  // Segunda foto: la Zinta puesta en la modelo (opcional)
+  imagenModelo?: string;
+  // Unidades disponibles (opcional; si falta, se considera disponible)
+  stock?: number;
   descripcion: string;
   materiales: string[];
   dimensiones?: string;
