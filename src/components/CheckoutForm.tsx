@@ -9,6 +9,7 @@ import {
   SHIPPING_OPTIONS,
   shippingCost,
   FREE_SHIPPING_THRESHOLD,
+  AVISO_ENVIOS,
 } from "@/types/order";
 
 export default function CheckoutForm() {
@@ -348,6 +349,11 @@ export default function CheckoutForm() {
                   );
                 })}
               </div>
+              {AVISO_ENVIOS && (
+                <p className="mt-3 text-xs text-mid bg-terracotta/10 rounded-card px-3 py-2">
+                  {AVISO_ENVIOS.largo}
+                </p>
+              )}
             </div>
 
             <div className="border-t border-border pt-4 mt-4 space-y-2">

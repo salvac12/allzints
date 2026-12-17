@@ -55,6 +55,14 @@ html {
 }
 
 @layer utilities {
+  /* Oculta la barra de scroll (galería de fotos deslizable) */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
   .text-balance {
     text-wrap: balance;
   }

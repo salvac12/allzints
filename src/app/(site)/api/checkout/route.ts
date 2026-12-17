@@ -4,6 +4,7 @@ import { SHIPPING_OPTIONS, shippingCost } from "@/types/order";
 import { createClient } from "next-sanity";
 import { apiVersion, dataset, projectId } from "@/sanity/env";
 import { productPriceQuery } from "@/sanity/queries";
+import { esCategoriaVisible } from "@/lib/catalog";
 
 const sanityConfigured = !!projectId;
 
@@ -103,6 +104,19 @@ export async function POST(request: NextRequest) {
           quantity: item.quantity,
         });
       }
+    }
+
+    // Un carrito guardado de antes puede traer productos de secciones ocultas
+    const oculto = items.find(
+      (item, i) => !esCategoriaVisible(shippingItems[i].categoria)
+    );
+    if (oculto) {
+      return NextResponse.json(
+        {
+          error: `"${oculto.nombre}" ya no está disponible. Quítalo del carrito para continuar.`,
+        },
+        { status: 400 }
+      );
     }
 
     // Recalcular el envío en el servidor (peso por unidades + gratis ≥ umbral)

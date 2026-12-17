@@ -4,14 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { useCartStore, useCartCount } from "@/store/cartStore";
+import { seccionesVisibles } from "@/lib/catalog";
+import { AVISO_ENVIOS, FREE_SHIPPING_THRESHOLD } from "@/types/order";
 
-const leftLinks = [
-  { label: "Zintas", href: "/productos?categoria=zintas" },
-  { label: "Mini Zintas", href: "/productos?categoria=mini" },
-  { label: "Bolsos", href: "/productos?categoria=bolsos" },
-  { label: "Llaveros", href: "/productos?categoria=llaveros" },
-  { label: "Otros", href: "/productos?categoria=otros" },
-];
+// Solo las secciones visibles (ver SECCIONES_OCULTAS en lib/catalog.ts)
+const leftLinks = seccionesVisibles.map((s) => ({
+  label: s.label,
+  href: `/productos?categoria=${s.id}`,
+}));
 
 const rightLinks = [
   { label: "Nosotros", href: "/nosotros" },
@@ -27,14 +27,20 @@ export default function Navbar() {
     <header className="sticky top-0 z-50">
       {/* Announcement bar */}
       <div className="bg-dark text-white text-center py-2 text-sm font-body">
-        Envío gratuito a partir de 50€
+        Envío gratuito a partir de {FREE_SHIPPING_THRESHOLD}€
+        {AVISO_ENVIOS && (
+          <span className="block sm:inline text-white/70">
+            <span className="hidden sm:inline"> · </span>
+            {AVISO_ENVIOS.corto}
+          </span>
+        )}
       </div>
 
       {/* Main nav */}
       <nav className="bg-cream/95 backdrop-blur-md border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Left: logo + Zintas / Bolsos */}
+            {/* Left: logo + secciones de la tienda */}
             <div className="flex items-center gap-8">
               <Link href="/" className="flex-shrink-0">
                 <Image

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import type { Product } from "@/types/product";
 import ProductGrid from "./ProductGrid";
+import { esFiltroVisible } from "@/lib/catalog";
 
 interface CatalogClientProps {
   products: Product[];
@@ -12,7 +13,9 @@ interface CatalogClientProps {
 
 export default function CatalogClient({ products }: CatalogClientProps) {
   const searchParams = useSearchParams();
-  const urlCategory = searchParams.get("categoria") || "todos";
+  // Un enlace antiguo a una sección oculta muestra la colección completa.
+  const requested = searchParams.get("categoria") || "todos";
+  const urlCategory = esFiltroVisible(requested) ? requested : "todos";
   const [activeFilter, setActiveFilter] = useState(urlCategory);
 
   // Sync filter when the URL category changes (e.g. navbar links while already on /productos)
